@@ -24,11 +24,11 @@ jobs:
 
             - uses: actions/setup-node@v6
               with:
-                  node-version: 24.23.0
+                  node-version: 24.24.0
 
             - uses: pnpm/action-setup@v6
               with:
-                  version: 11.29.0
+                  version: 11.29.1
 
             - run: pnpm install --frozen-lockfile
 
