@@ -1,10 +1,10 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { eq } from 'drizzle-orm';
-import { db } from '$lib/server/db';
-import { Event } from '$lib/server/models/Event';
-import { Media } from '$lib/server/models/Media';
-import { formRequest, migrateTestDb } from '$lib/server/test-helpers';
-import { HTTP_STATUS_CODES } from '$lib/server/utils/constants';
+import { db } from '#lib/server/db.ts';
+import { Event } from '#lib/server/models/Event.ts';
+import { Media } from '#lib/server/models/Media.ts';
+import { formRequest, migrateTestDb } from '#lib/server/test-helpers.ts';
+import { HTTP_STATUS_CODES } from '#lib/server/utils/constants.ts';
 import { actions } from './+page.server';
 
 type UpdateEvent = Parameters<typeof actions.update>[0];

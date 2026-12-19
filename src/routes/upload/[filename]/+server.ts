@@ -1,5 +1,5 @@
 import { UPLOAD_PATH } from '$app/env/private';
-import { HTTP_STATUS_CODES, ONE_YEAR_IN_S } from '$lib/server/utils/constants';
+import { HTTP_STATUS_CODES, ONE_YEAR_IN_S } from '#lib/server/utils/constants.ts';
 import { error } from '@sveltejs/kit';
 import { createReadStream } from 'node:fs';
 import { stat } from 'node:fs/promises';

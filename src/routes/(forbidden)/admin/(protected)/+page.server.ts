@@ -1,7 +1,7 @@
-import { db } from '$lib/server/db';
-import { Event } from '$lib/server/models/Event';
-import { Media } from '$lib/server/models/Media';
-import { PageContent } from '$lib/server/models/PageContent';
+import { db } from '#lib/server/db.ts';
+import { Event } from '#lib/server/models/Event.ts';
+import { Media } from '#lib/server/models/Media.ts';
+import { PageContent } from '#lib/server/models/PageContent.ts';
 import { asc, count, gt, isNotNull, isNull, lte } from 'drizzle-orm';
 import type { PageServerLoad } from './$types';
 

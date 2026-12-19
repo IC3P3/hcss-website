@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import LegalPage from '$lib/components/layout/LegalPage.svelte';
+	import LegalPage from '#lib/components/layout/LegalPage.svelte';
 
 	const TITLE = 'Impressum';
 </script>

@@ -1,5 +1,5 @@
 import { HOST_URL } from '$app/env/private';
-import { NOT_FOUND } from '$lib/server/utils/constants';
+import { NOT_FOUND } from '#lib/server/utils/constants.ts';
 
 const HOST_URL_ENV = HOST_URL ?? '';
 

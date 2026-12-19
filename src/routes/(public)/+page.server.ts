@@ -1,11 +1,15 @@
-import { db } from '$lib/server/db';
-import { Media } from '$lib/server/models/Media';
-import { PageContent } from '$lib/server/models/PageContent';
+import { db } from '#lib/server/db.ts';
+import { Media } from '#lib/server/models/Media.ts';
+import { PageContent } from '#lib/server/models/PageContent.ts';
 import { asc, eq, gt, like } from 'drizzle-orm';
 import type { PageServerLoad } from './$types';
-import { FRONT_PAGE_MEDIA, HERO_IMAGE, OFFERINGS } from '$lib/server/utils/pagecontent_constants';
-import { mediaUrl } from '$lib/server/utils/media';
-import { Event } from '$lib/server/models/Event';
+import {
+	FRONT_PAGE_MEDIA,
+	HERO_IMAGE,
+	OFFERINGS
+} from '#lib/server/utils/pagecontent_constants.ts';
+import { mediaUrl } from '#lib/server/utils/media.ts';
+import { Event } from '#lib/server/models/Event.ts';
 
 export const load: PageServerLoad = async () => {
 	const [heroImgResult] = await db

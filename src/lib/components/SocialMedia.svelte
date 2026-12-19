@@ -1,8 +1,8 @@
 <script lang="ts">
-	import Facebook from '$lib/assets/Facebook.svelte';
-	import Instagram from '$lib/assets/Instagram.svelte';
-	import Whatapp from '$lib/assets/WhatsApp.svelte';
-	import Youtube from '$lib/assets/YouTube.svelte';
+	import Facebook from '#lib/assets/Facebook.svelte';
+	import Instagram from '#lib/assets/Instagram.svelte';
+	import Whatapp from '#lib/assets/WhatsApp.svelte';
+	import Youtube from '#lib/assets/YouTube.svelte';
 
 	const {
 		color = 'text-gray-50',

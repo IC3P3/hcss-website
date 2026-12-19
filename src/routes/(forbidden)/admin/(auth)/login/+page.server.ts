@@ -1,6 +1,6 @@
 import { type Actions, fail, redirect } from '@sveltejs/kit';
-import { Session, User } from '$lib/server/models/User';
-import { db } from '$lib/server/db';
+import { Session, User } from '#lib/server/models/User.ts';
+import { db } from '#lib/server/db.ts';
 import { dev } from '$app/env';
 import { eq } from 'drizzle-orm';
 import type { PageServerLoad } from './$types';
@@ -8,10 +8,10 @@ import {
 	FIFTEEN_MINUTES_IN_MS,
 	HTTP_STATUS_CODES,
 	THREE_DAYS_IN_S
-} from '$lib/server/utils/constants';
-import { generateSessionToken } from '$lib/server/utils/session';
-import { logger } from '$lib/server/utils/logger';
-import { createRateLimiter } from '$lib/server/utils/rate-limit';
+} from '#lib/server/utils/constants.ts';
+import { generateSessionToken } from '#lib/server/utils/session.ts';
+import { logger } from '#lib/server/utils/logger.ts';
+import { createRateLimiter } from '#lib/server/utils/rate-limit.ts';
 
 const MAX_LOGIN_ATTEMPTS = 5;
 const loginLimiter = createRateLimiter(MAX_LOGIN_ATTEMPTS, FIFTEEN_MINUTES_IN_MS);

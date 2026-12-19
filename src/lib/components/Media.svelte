@@ -1,6 +1,6 @@
 <script lang="ts">
-	import placeholderImg from '$lib/assets/placeholder-image.webp';
-	import type { Media } from '$lib/types/Media';
+	import placeholderImg from '#lib/assets/placeholder-image.webp';
+	import type { Media } from '#lib/types/Media.ts';
 
 	const { media }: { media: Media[] } = $props();
 

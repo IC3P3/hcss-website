@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Navbar from '$lib/components/layout/Navbar.svelte';
+	import Navbar from '#lib/components/layout/Navbar.svelte';
 
 	const { children, data } = $props();
 

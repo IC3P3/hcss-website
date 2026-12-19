@@ -1,11 +1,11 @@
 <script lang="ts">
-	import logo from '$lib/assets/logo.webp';
+	import logo from '#lib/assets/logo.webp';
 
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { slide } from 'svelte/transition';
 
-	import type { NavbarItem } from '$lib/types/Navbar';
+	import type { NavbarItem } from '#lib/types/Navbar.ts';
 
 	const { items, isLoggedIn } = $props<{ items: NavbarItem[]; isLoggedIn: boolean }>();
 

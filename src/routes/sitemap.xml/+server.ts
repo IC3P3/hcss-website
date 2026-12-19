@@ -1,6 +1,6 @@
 import { HOST_URL } from '$app/env/private';
-import { LAST_INDEX } from '$lib/server/utils/constants';
-import { escapeXML } from '$lib/server/utils/xml_functions';
+import { LAST_INDEX } from '#lib/server/utils/constants.ts';
+import { escapeXML } from '#lib/server/utils/xml_functions.ts';
 
 const HOST_URL_ENV = HOST_URL ?? '';
 

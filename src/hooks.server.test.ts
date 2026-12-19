@@ -1,9 +1,9 @@
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { hash } from 'argon2';
-import { db } from '$lib/server/db';
-import { Session, User } from '$lib/server/models/User';
-import { migrateTestDb } from '$lib/server/test-helpers';
-import { HTTP_STATUS_CODES } from '$lib/server/utils/constants';
+import { db } from '#lib/server/db.ts';
+import { Session, User } from '#lib/server/models/User.ts';
+import { migrateTestDb } from '#lib/server/test-helpers.ts';
+import { HTTP_STATUS_CODES } from '#lib/server/utils/constants.ts';
 import { handle } from './hooks.server';
 
 type HandleInput = Parameters<typeof handle>[0];

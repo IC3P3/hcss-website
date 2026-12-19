@@ -1,13 +1,13 @@
 import { UPLOAD_PATH } from '$app/env/private';
-import { db } from '$lib/server/db';
-import { Media } from '$lib/server/models/Media';
-import { HTTP_STATUS_CODES } from '$lib/server/utils/constants';
-import { logger } from '$lib/server/utils/logger';
+import { db } from '#lib/server/db.ts';
+import { Media } from '#lib/server/models/Media.ts';
+import { HTTP_STATUS_CODES } from '#lib/server/utils/constants.ts';
+import { logger } from '#lib/server/utils/logger.ts';
 import { fail, type Actions } from '@sveltejs/kit';
 import { mkdir, unlink, writeFile } from 'fs/promises';
 import { join } from 'path';
 import type { PageServerLoad } from './$types';
-import { Event } from '$lib/server/models/Event';
+import { Event } from '#lib/server/models/Event.ts';
 import sharp from 'sharp';
 
 const UPLOAD_PATH_ENV = UPLOAD_PATH ?? 'upload';

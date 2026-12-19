@@ -1,5 +1,5 @@
 import { resolve } from '$app/paths';
-import { HTTP_STATUS_CODES } from '$lib/server/utils/constants';
+import { HTTP_STATUS_CODES } from '#lib/server/utils/constants.ts';
 import type { LayoutServerLoad } from './$types';
 import { redirect } from '@sveltejs/kit';
 

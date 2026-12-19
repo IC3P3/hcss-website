@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import Toast from '$lib/components/ui/Toast.svelte';
-	import ConfirmDialog from '$lib/components/ui/ConfirmDialog.svelte';
+	import Toast from '#lib/components/ui/Toast.svelte';
+	import ConfirmDialog from '#lib/components/ui/ConfirmDialog.svelte';
 
 	const { data, form } = $props();
 

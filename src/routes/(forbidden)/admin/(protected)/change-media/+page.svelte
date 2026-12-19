@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import ConfirmDialog from '$lib/components/ui/ConfirmDialog.svelte';
-	import Dropdown, { type DropdownOption } from '$lib/components/ui/Dropdown.svelte';
-	import LeaveGuard from '$lib/components/ui/LeaveGuard.svelte';
-	import Toast from '$lib/components/ui/Toast.svelte';
+	import ConfirmDialog from '#lib/components/ui/ConfirmDialog.svelte';
+	import Dropdown, { type DropdownOption } from '#lib/components/ui/Dropdown.svelte';
+	import LeaveGuard from '#lib/components/ui/LeaveGuard.svelte';
+	import Toast from '#lib/components/ui/Toast.svelte';
 
 	const { data, form } = $props();
 

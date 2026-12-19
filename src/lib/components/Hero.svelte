@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { HeroImage } from '$lib/types/Hero';
-	import placeholderImg from '$lib/assets/placeholder-image.webp';
-	import SocialMedia from '$lib/components/SocialMedia.svelte';
+	import type { HeroImage } from '#lib/types/Hero.ts';
+	import placeholderImg from '#lib/assets/placeholder-image.webp';
+	import SocialMedia from '#lib/components/SocialMedia.svelte';
 
 	const { img }: { img: HeroImage | null } = $props();
 

@@ -1,7 +1,7 @@
-import { db } from '$lib/server/db';
-import { Event } from '$lib/server/models/Event';
-import { HTTP_STATUS_CODES } from '$lib/server/utils/constants';
-import { logger } from '$lib/server/utils/logger';
+import { db } from '#lib/server/db.ts';
+import { Event } from '#lib/server/models/Event.ts';
+import { HTTP_STATUS_CODES } from '#lib/server/utils/constants.ts';
+import { logger } from '#lib/server/utils/logger.ts';
 import { fail, type Actions } from '@sveltejs/kit';
 import { desc, eq } from 'drizzle-orm';
 import type { PageServerLoad } from './$types';

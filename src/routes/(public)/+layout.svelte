@@ -2,10 +2,10 @@
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { PUBLIC_UMAMI_SRC, PUBLIC_UMAMI_WEBSITE_ID } from '$app/env/public';
-	import Footer from '$lib/components/layout/Footer.svelte';
-	import Navbar from '$lib/components/layout/Navbar.svelte';
-	import Up from '$lib/components/layout/Up.svelte';
-	import type { NavbarItem } from '$lib/types/Navbar';
+	import Footer from '#lib/components/layout/Footer.svelte';
+	import Navbar from '#lib/components/layout/Navbar.svelte';
+	import Up from '#lib/components/layout/Up.svelte';
+	import type { NavbarItem } from '#lib/types/Navbar.ts';
 
 	const { children, data } = $props();
 	const isLoggedIn = $derived(Boolean(data.user));

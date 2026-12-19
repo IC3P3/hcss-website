@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { Event } from '$lib/types/Event';
-	import SocialMedia from '$lib/components/SocialMedia.svelte';
+	import type { Event } from '#lib/types/Event.ts';
+	import SocialMedia from '#lib/components/SocialMedia.svelte';
 
 	const { events }: { events: Event[] } = $props();
 </script>

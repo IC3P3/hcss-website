@@ -1,9 +1,9 @@
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { hash } from 'argon2';
-import { db } from '$lib/server/db';
-import { User } from '$lib/server/models/User';
-import { formRequest, migrateTestDb } from '$lib/server/test-helpers';
-import { HTTP_STATUS_CODES } from '$lib/server/utils/constants';
+import { db } from '#lib/server/db.ts';
+import { User } from '#lib/server/models/User.ts';
+import { formRequest, migrateTestDb } from '#lib/server/test-helpers.ts';
+import { HTTP_STATUS_CODES } from '#lib/server/utils/constants.ts';
 import { actions } from './+page.server';
 
 type LoginEvent = Parameters<typeof actions.login>[0];

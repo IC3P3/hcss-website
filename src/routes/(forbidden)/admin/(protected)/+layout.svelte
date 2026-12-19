@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import Navbar from '$lib/components/layout/Navbar.svelte';
-	import type { NavbarItem } from '$lib/types/Navbar.js';
+	import Navbar from '#lib/components/layout/Navbar.svelte';
+	import type { NavbarItem } from '#lib/types/Navbar.js';
 
 	const { children, data } = $props();
 

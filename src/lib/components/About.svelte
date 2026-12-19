@@ -1,6 +1,6 @@
 <script lang="ts">
-	import Logo from '$lib/assets/logo.webp';
-	import AboutImg from '$lib/assets/ueberuns.webp';
+	import Logo from '#lib/assets/logo.webp';
+	import AboutImg from '#lib/assets/ueberuns.webp';
 </script>
 
 <section id="ueberuns" class="mx-auto w-full max-w-7xl justify-center p-4 py-6 text-center lg:py-8">

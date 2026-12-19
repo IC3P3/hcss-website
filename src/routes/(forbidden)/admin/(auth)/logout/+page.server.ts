@@ -1,10 +1,10 @@
 import { type Actions, redirect } from '@sveltejs/kit';
-import { db } from '$lib/server/db';
+import { db } from '#lib/server/db.ts';
 import { eq } from 'drizzle-orm';
-import { Session } from '$lib/server/models/User';
-import { HTTP_STATUS_CODES } from '$lib/server/utils/constants';
+import { Session } from '#lib/server/models/User.ts';
+import { HTTP_STATUS_CODES } from '#lib/server/utils/constants.ts';
 import { resolve } from '$app/paths';
-import { logger } from '$lib/server/utils/logger';
+import { logger } from '#lib/server/utils/logger.ts';
 
 export const load = () => {
 	redirect(HTTP_STATUS_CODES.found, resolve('/'));

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import LeaveGuard from '$lib/components/ui/LeaveGuard.svelte';
-	import Toast from '$lib/components/ui/Toast.svelte';
+	import LeaveGuard from '#lib/components/ui/LeaveGuard.svelte';
+	import Toast from '#lib/components/ui/Toast.svelte';
 
 	const { form } = $props();
 

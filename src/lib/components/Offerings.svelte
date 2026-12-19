@@ -1,6 +1,6 @@
 <script lang="ts">
-	import placeholderImg from '$lib/assets/placeholder-image.webp';
-	import type { OfferingImage } from '$lib/types/Offering';
+	import placeholderImg from '#lib/assets/placeholder-image.webp';
+	import type { OfferingImage } from '#lib/types/Offering.ts';
 
 	const { offeringImages }: { offeringImages: OfferingImage[] } = $props();
 

@@ -1,19 +1,19 @@
 import { error, redirect, type RequestEvent } from '@sveltejs/kit';
 import type { Handle, HandleServerError } from '@sveltejs/kit/hooks';
 import { and, eq, gt, lt } from 'drizzle-orm';
-import { db } from '$lib/server/db';
+import { db } from '#lib/server/db.ts';
 import { dev } from '$app/env';
 import { resolve as resolvePath } from '$app/paths';
-import { Session } from '$lib/server/models/User';
-import { generateSessionToken } from '$lib/server/utils/session';
-import { logger } from '$lib/server/utils/logger';
+import { Session } from '#lib/server/models/User.ts';
+import { generateSessionToken } from '#lib/server/utils/session.ts';
+import { logger } from '#lib/server/utils/logger.ts';
 import {
 	HTTP_STATUS_CODES,
 	ONE_DAY_IN_MS,
 	THIRTY_MINUTES_IN_MS,
 	THREE_DAYS_IN_MS,
 	THREE_DAYS_IN_S
-} from '$lib/server/utils/constants';
+} from '#lib/server/utils/constants.ts';
 
 const cleanup = { lastRun: 0 };
 

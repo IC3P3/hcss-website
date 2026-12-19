@@ -1,10 +1,10 @@
 import { UPLOAD_PATH } from '$app/env/private';
-import { db } from '$lib/server/db';
-import { Event } from '$lib/server/models/Event';
-import { Media } from '$lib/server/models/Media';
-import { HTTP_STATUS_CODES } from '$lib/server/utils/constants';
-import { logger } from '$lib/server/utils/logger';
-import { mediaUrl } from '$lib/server/utils/media';
+import { db } from '#lib/server/db.ts';
+import { Event } from '#lib/server/models/Event.ts';
+import { Media } from '#lib/server/models/Media.ts';
+import { HTTP_STATUS_CODES } from '#lib/server/utils/constants.ts';
+import { logger } from '#lib/server/utils/logger.ts';
+import { mediaUrl } from '#lib/server/utils/media.ts';
 import { fail, type Actions } from '@sveltejs/kit';
 import { asc, desc, eq } from 'drizzle-orm';
 import { unlink } from 'fs/promises';
