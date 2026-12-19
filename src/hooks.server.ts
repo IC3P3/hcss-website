@@ -1,13 +1,8 @@
+import { error, redirect, type RequestEvent } from '@sveltejs/kit';
+import type { Handle, HandleServerError } from '@sveltejs/kit/hooks';
 import { and, eq, gt, lt } from 'drizzle-orm';
 import { db } from '$lib/server/db';
 import { dev } from '$app/env';
-import {
-	error,
-	redirect,
-	type Handle,
-	type HandleServerError,
-	type RequestEvent
-} from '@sveltejs/kit';
 import { resolve as resolvePath } from '$app/paths';
 import { Session } from '$lib/server/models/User';
 import { generateSessionToken } from '$lib/server/utils/session';
