@@ -7,7 +7,7 @@
 
 	import type { NavbarItem } from '#lib/types/Navbar.ts';
 
-	const { items, isLoggedIn } = $props<{ items: NavbarItem[]; isLoggedIn: boolean }>();
+	const { items, isLoggedIn }: { items: NavbarItem[]; isLoggedIn: boolean } = $props();
 
 	let menuOpen = $state(false);
 	let menuRef = $state<HTMLDivElement>();
@@ -82,7 +82,7 @@
 <nav class="fixed z-50 w-full bg-gray-200 text-gray-900">
 	<div class="mx-auto flex h-navbar max-w-7xl items-center justify-between px-4">
 		<a
-			href={resolve('/')}
+			href={resolve('/(public)')}
 			class="relative flex items-center gap-3 self-stretch overflow-visible"
 		>
 			<img

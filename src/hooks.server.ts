@@ -26,7 +26,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 
 	if (event.route.id?.includes('/(protected)') && !event.locals.user) {
 		if (event.request.method === 'GET') {
-			redirect(HTTP_STATUS_CODES.found, resolvePath('/'));
+			redirect(HTTP_STATUS_CODES.found, resolvePath('/(public)'));
 		}
 		logger.warn('Unauthenticated action attempt', {
 			path: event.url.pathname,
@@ -39,15 +39,23 @@ export const handle: Handle = async ({ event, resolve }) => {
 	return await resolve(event);
 };
 
-export const handleError: HandleServerError = ({ error: err, event, status, message }) => {
+export const handleError: HandleServerError = ({ kind, error: caught, event }) => {
+	// App and validation errors are expected responses, not server faults.
+	if (kind === 'app' || kind === 'validation') return;
+	const status = kind === 'framework' ? caught.status : HTTP_STATUS_CODES.internalServerError;
 	// 404s from bots and stale links would flood the log.
 	if (status < HTTP_STATUS_CODES.internalServerError) return;
 	logger.error('Unhandled server error', {
 		status,
-		message,
+		message: kind === 'framework' ? caught.message : 'Internal Error',
 		path: event.url.pathname,
 		method: event.request.method,
-		error: err instanceof Error ? (err.stack ?? err.message) : String(err)
+		error:
+			kind === 'unknown'
+				? caught instanceof Error
+					? (caught.stack ?? caught.message)
+					: String(caught)
+				: undefined
 	});
 };
 

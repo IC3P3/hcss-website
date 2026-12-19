@@ -39,7 +39,7 @@ function makeEvent(overrides: { routeId: string; method?: string; session?: stri
 	} as unknown as MockEvent;
 }
 
-const resolveOk = vi.fn(() => new Response('ok'));
+const resolveOk = vi.fn(async () => new Response('ok'));
 
 describe('protected route guard', () => {
 	it('redirects unauthenticated GET requests', async () => {

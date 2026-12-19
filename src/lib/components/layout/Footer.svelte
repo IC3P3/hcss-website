@@ -55,7 +55,7 @@
 					<h3 class="text-md mb-5 font-semibold text-gray-900 uppercase">Navigation</h3>
 
 					<ul class="animated-underline font-medium text-gray-500">
-						<li class="mb-2"><a href={resolve('/')}>Startseite</a></li>
+						<li class="mb-2"><a href={resolve('/(public)')}>Startseite</a></li>
 						<li class="mb-2"><a href={resolve('impressum')}>Impressum</a></li>
 						<li class="mb-2"><a href={resolve('datenschutz')}>Datenschutz</a></li>
 					</ul>

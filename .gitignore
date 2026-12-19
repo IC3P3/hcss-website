@@ -26,3 +26,6 @@ vite.config.ts.timestamp-*
 
 # SQLite
 *.db
+
+# Sveltekit v3 migration guide
+MIGRATION_TASKS.md

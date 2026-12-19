@@ -5,6 +5,6 @@ import { redirect } from '@sveltejs/kit';
 
 export const load: LayoutServerLoad = ({ locals }) => {
 	if (!locals.user) {
-		redirect(HTTP_STATUS_CODES.found, resolve('/'));
+		redirect(HTTP_STATUS_CODES.found, resolve('/(public)'));
 	}
 };

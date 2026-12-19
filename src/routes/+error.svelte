@@ -17,7 +17,7 @@
 			: 'Es ist ein Fehler aufgetreten. Bitte versuchen Sie es später erneut.'}
 	</p>
 	<a
-		href={resolve('/')}
+		href={resolve('/(public)')}
 		class="rounded bg-hcss-primary-700 px-6 py-2 text-white transition-colors duration-200 hover:bg-hcss-primary-800"
 	>
 		Zur Startseite

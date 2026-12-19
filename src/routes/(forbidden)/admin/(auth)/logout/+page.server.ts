@@ -7,7 +7,7 @@ import { resolve } from '$app/paths';
 import { logger } from '#lib/server/utils/logger.ts';
 
 export const load = () => {
-	redirect(HTTP_STATUS_CODES.found, resolve('/'));
+	redirect(HTTP_STATUS_CODES.found, resolve('/(public)'));
 };
 
 export const actions = {
@@ -26,6 +26,6 @@ export const actions = {
 			});
 		}
 
-		redirect(HTTP_STATUS_CODES.found, resolve('/'));
+		redirect(HTTP_STATUS_CODES.found, resolve('/(public)'));
 	}
 } satisfies Actions;
