@@ -206,9 +206,9 @@
 						</div>
 
 						<div class="flex flex-col gap-1">
-							<label for="shortDescription" class="text-sm font-medium"
-								>Kurzbeschreibung</label
-							>
+							<label for="shortDescription" class="text-sm font-medium">
+								Kurzbeschreibung
+							</label>
 							<input
 								type="text"
 								id="shortDescription"
@@ -219,8 +219,9 @@
 						</div>
 
 						<div class="flex flex-col gap-1">
-							<label for="description" class="text-sm font-medium">Beschreibung</label
-							>
+							<label for="description" class="text-sm font-medium">
+								Beschreibung
+							</label>
 							<textarea
 								id="description"
 								name="description"
@@ -242,8 +243,9 @@
 						</div>
 
 						<div class="flex flex-col gap-1">
-							<label for="participants" class="text-sm font-medium">Mitwirkende</label
-							>
+							<label for="participants" class="text-sm font-medium">
+								Mitwirkende
+							</label>
 							<textarea
 								id="participants"
 								name="participants"

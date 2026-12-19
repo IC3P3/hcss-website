@@ -124,8 +124,10 @@
 						<a
 							class="{mobileLink} {isActive(item.href) ? activeClass : inactiveClass}"
 							onclick={() => (menuOpen = false)}
-							href={item.href}>{item.title}</a
+							href={item.href}
 						>
+							{item.title}
+						</a>
 					{/each}
 					<!-- eslint-enable svelte/no-navigation-without-resolve -->
 
@@ -143,8 +145,10 @@
 			{#each items as item (item.id)}
 				<a
 					class="{desktopLink} {isActive(item.href) ? activeClass : inactiveClass}"
-					href={item.href}>{item.title}</a
+					href={item.href}
 				>
+					{item.title}
+				</a>
 			{/each}
 			<!-- eslint-enable svelte/no-navigation-without-resolve -->
 

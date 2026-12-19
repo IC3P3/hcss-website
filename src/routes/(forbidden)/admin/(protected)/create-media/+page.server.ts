@@ -1,4 +1,4 @@
-import { env } from '$env/dynamic/private';
+import { UPLOAD_PATH } from '$app/env/private';
 import { db } from '$lib/server/db';
 import { Media } from '$lib/server/models/Media';
 import { HTTP_STATUS_CODES } from '$lib/server/utils/constants';
@@ -10,7 +10,7 @@ import type { PageServerLoad } from './$types';
 import { Event } from '$lib/server/models/Event';
 import sharp from 'sharp';
 
-const UPLOAD_PATH_ENV = env.UPLOAD_PATH ?? 'upload';
+const UPLOAD_PATH_ENV = UPLOAD_PATH ?? 'upload';
 
 export const load: PageServerLoad = async () => {
 	const events = await db
@@ -60,13 +60,9 @@ export const actions = {
 		}
 
 		try {
-			await db.insert(Media).values({
-				title: title,
-				description: description,
-				slug: slug,
-				path: filepath,
-				eventId: eventInt
-			});
+			await db
+				.insert(Media)
+				.values({ title, description, slug, path: filepath, eventId: eventInt });
 		} catch (e) {
 			await unlink(join(process.cwd(), UPLOAD_PATH_ENV, filepath)).catch((err) =>
 				logger.error('Orphaned upload: cleanup after failed insert did not delete file', {
@@ -74,6 +70,7 @@ export const actions = {
 					error: String(err)
 				})
 			);
+
 			throw e;
 		}
 

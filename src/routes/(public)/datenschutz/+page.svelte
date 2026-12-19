@@ -73,8 +73,10 @@
 			href="https://www.ionos.de/terms-gtc/terms-
 privacy"
 			target="_blank"
-			rel="noopener noreferrer">https://www.ionos.de/terms-gtc/terms-privacy</a
-		>.
+			rel="noopener noreferrer"
+		>
+			https://www.ionos.de/terms-gtc/terms-privacy
+		</a>.
 	</p>
 	<p>
 		Die Verwendung von IONOS erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO. Wir haben ein

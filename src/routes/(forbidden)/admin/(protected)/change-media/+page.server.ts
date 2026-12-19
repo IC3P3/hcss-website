@@ -1,4 +1,4 @@
-import { env } from '$env/dynamic/private';
+import { UPLOAD_PATH } from '$app/env/private';
 import { db } from '$lib/server/db';
 import { Event } from '$lib/server/models/Event';
 import { Media } from '$lib/server/models/Media';
@@ -11,7 +11,7 @@ import { unlink } from 'fs/promises';
 import { join } from 'path';
 import type { PageServerLoad } from './$types';
 
-const UPLOAD_PATH_ENV = env.UPLOAD_PATH ?? 'upload';
+const UPLOAD_PATH_ENV = UPLOAD_PATH ?? 'upload';
 
 export const load: PageServerLoad = async () => {
 	const mediaRows = await db

@@ -70,9 +70,9 @@
 							{item.title ?? 'Bild der HCSS'}
 						</h3>
 						{#if item.description}
-							<span class="mt-1 text-start text-sm text-white/90"
-								>{item.description}</span
-							>
+							<span class="mt-1 text-start text-sm text-white/90">
+								{item.description}
+							</span>
 						{/if}
 					</div>
 				{/if}

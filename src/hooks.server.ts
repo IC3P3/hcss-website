@@ -1,6 +1,6 @@
 import { and, eq, gt, lt } from 'drizzle-orm';
 import { db } from '$lib/server/db';
-import { dev } from '$app/environment';
+import { dev } from '$app/env';
 import {
 	error,
 	redirect,

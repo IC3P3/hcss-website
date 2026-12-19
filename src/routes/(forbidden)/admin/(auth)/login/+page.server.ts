@@ -1,7 +1,7 @@
 import { type Actions, fail, redirect } from '@sveltejs/kit';
 import { Session, User } from '$lib/server/models/User';
 import { db } from '$lib/server/db';
-import { dev } from '$app/environment';
+import { dev } from '$app/env';
 import { eq } from 'drizzle-orm';
 import type { PageServerLoad } from './$types';
 import {

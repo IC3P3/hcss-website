@@ -133,9 +133,9 @@
 						<input type="hidden" name="id" value={medium.id} />
 
 						<div class="flex flex-col gap-1">
-							<label for={`title-${medium.id}`} class="text-sm font-medium"
-								>Titel</label
-							>
+							<label for={`title-${medium.id}`} class="text-sm font-medium">
+								Titel
+							</label>
 							<input
 								type="text"
 								id={`title-${medium.id}`}
@@ -147,9 +147,9 @@
 						</div>
 
 						<div class="flex flex-col gap-1">
-							<label for={`description-${medium.id}`} class="text-sm font-medium"
-								>Beschreibung</label
-							>
+							<label for={`description-${medium.id}`} class="text-sm font-medium">
+								Beschreibung
+							</label>
 							<textarea
 								id={`description-${medium.id}`}
 								name="description"

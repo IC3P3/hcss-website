@@ -108,9 +108,9 @@
 							? mediaById.get(selected[slot.id])?.url
 							: null}
 						<div class="flex flex-col gap-3 rounded-lg bg-white p-4 shadow">
-							<span class="text-sm font-medium text-gray-700"
-								>{slot.title ?? slot.tag}</span
-							>
+							<span class="text-sm font-medium text-gray-700">
+								{slot.title ?? slot.tag}
+							</span>
 
 							<div
 								class="flex aspect-video items-center justify-center overflow-hidden rounded border border-dashed border-gray-300 bg-gray-50"

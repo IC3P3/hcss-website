@@ -25,12 +25,16 @@
 			</p>
 			<a
 				class="rounded bg-hcss-primary-700 py-2 text-center text-sm text-white transition-colors duration-200 hover:bg-hcss-primary-800"
-				href={resolve('/admin/create-media')}>Impression hinzufügen</a
+				href={resolve('/admin/create-media')}
 			>
+				Impression hinzufügen
+			</a>
 			<a
 				class="rounded border border-hcss-primary-700 px-4 py-2 text-center text-sm text-hcss-primary-700 transition-colors duration-200 hover:bg-hcss-primary-700 hover:text-white"
-				href={resolve('/admin/change-media')}>Impression bearbeiten</a
+				href={resolve('/admin/change-media')}
 			>
+				Impression bearbeiten
+			</a>
 		</div>
 		<div class="flex flex-col gap-2 rounded-lg bg-white p-6 shadow">
 			<h2 class="text-xl font-semibold text-gray-900">Veranstaltungen</h2>
@@ -44,12 +48,16 @@
 			</p>
 			<a
 				class="rounded bg-hcss-primary-700 py-2 text-center text-sm text-white transition-colors duration-200 hover:bg-hcss-primary-800"
-				href={resolve('/admin/create-event')}>Veranstaltungen erstellen</a
+				href={resolve('/admin/create-event')}
 			>
+				Veranstaltungen erstellen
+			</a>
 			<a
 				class="rounded border border-hcss-primary-700 px-4 py-2 text-center text-sm text-hcss-primary-700 transition-colors duration-200 hover:bg-hcss-primary-700 hover:text-white"
-				href={resolve('/admin/change-event')}>Veranstaltungen bearbeiten</a
+				href={resolve('/admin/change-event')}
 			>
+				Veranstaltungen bearbeiten
+			</a>
 		</div>
 		<div class="flex flex-col gap-2 rounded-lg bg-white p-6 shadow">
 			<h2 class="text-xl font-semibold text-gray-900">Erscheinungsbild</h2>
@@ -58,8 +66,10 @@
 			</p>
 			<a
 				class="rounded border border-hcss-primary-700 px-4 py-2 text-center text-sm text-hcss-primary-700 transition-colors duration-200 hover:bg-hcss-primary-700 hover:text-white"
-				href={resolve('/admin/change-design')}>Design-Elemente bearbeiten</a
+				href={resolve('/admin/change-design')}
 			>
+				Design-Elemente bearbeiten
+			</a>
 		</div>
 		<div class="flex flex-col gap-2 rounded-lg bg-white p-6 shadow">
 			<h2 class="text-xl font-semibold text-gray-900">Administratoren</h2>
@@ -68,8 +78,10 @@
 			</p>
 			<a
 				class="rounded border border-hcss-primary-700 px-4 py-2 text-center text-sm text-hcss-primary-700 transition-colors duration-200 hover:bg-hcss-primary-700 hover:text-white"
-				href={resolve('/admin/manage-admins')}>Administratoren verwalten</a
+				href={resolve('/admin/manage-admins')}
 			>
+				Administratoren verwalten
+			</a>
 		</div>
 	</div>
 </div>

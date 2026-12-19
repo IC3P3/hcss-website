@@ -1,8 +1,8 @@
-import { env } from '$env/dynamic/private';
+import { HOST_URL } from '$app/env/private';
 import { LAST_INDEX } from '$lib/server/utils/constants';
 import { escapeXML } from '$lib/server/utils/xml_functions';
 
-const HOST_URL_ENV = env.HOST_URL ?? '';
+const HOST_URL_ENV = HOST_URL ?? '';
 
 export function GET() {
 	const routes = import.meta.glob('/src/routes/**/+page.svelte');

@@ -34,8 +34,9 @@
 					aufnehmen willst, schreib uns gern eine <a
 						href="mailto:HCSS38350@gmx.de"
 						class="relative inline-block after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-100 after:bg-current after:transition-transform after:duration-300 hover:after:scale-x-0"
-						>Mail</a
 					>
+						Mail
+					</a>
 					oder komm einfach mal vorbei. Du erreichst uns am besten zur Gesamtprobe am Freitag
 					von 17 bis 20 Uhr im Gemeindehaus St. Marienberg Helmstedt. Alle anderen Zeiten findest
 					du in unserem Angebot.
@@ -45,13 +46,15 @@
 				<a
 					href="mailto:HCSS38350@gmx.de"
 					class="mx-4 mt-4 rounded-md bg-hcss-primary-700 px-7 py-3 text-xs font-bold text-white uppercase transition-colors duration-200 hover:bg-hcss-primary-900"
-					>Unsere E-Mail</a
 				>
+					Unsere E-Mail
+				</a>
 				<a
 					href="#veranstaltungen"
 					class="mx-4 mt-4 rounded-md bg-hcss-primary-700 px-7 py-3 text-xs font-bold text-white uppercase transition-colors duration-200 hover:bg-hcss-primary-900"
-					>Unsere Termine</a
 				>
+					Unsere Termine
+				</a>
 			</div>
 		</div>
 		<div
@@ -62,8 +65,9 @@
 		{#if img?.description}
 			<span
 				class="absolute right-3 bottom-4 rounded-full bg-black/30 px-3 py-1 text-xs text-white/40 backdrop-blur-sm"
-				>{img?.description}</span
 			>
+				{img?.description}
+			</span>
 		{/if}
 	</div>
 </section>

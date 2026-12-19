@@ -1,7 +1,7 @@
-import { env } from '$env/dynamic/private';
+import { HOST_URL } from '$app/env/private';
 import { NOT_FOUND } from '$lib/server/utils/constants';
 
-const HOST_URL_ENV = env.HOST_URL ?? '';
+const HOST_URL_ENV = HOST_URL ?? '';
 
 export function GET() {
 	const files = import.meta.glob('/src/routes/**/*');

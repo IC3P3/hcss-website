@@ -93,9 +93,9 @@
 	<div
 		class="flex w-full items-center justify-between bg-hcss-primary-800 px-4 py-4 sm:px-16 lg:py-6"
 	>
-		<span class="text-sm font-bold text-gray-50 sm:text-base"
-			>Helmstedter Chor- und Singschule e.V.</span
-		>
+		<span class="text-sm font-bold text-gray-50 sm:text-base">
+			Helmstedter Chor- und Singschule e.V.
+		</span>
 		<a
 			href={resolve(`/admin${isLoggedIn ? '' : '/login'}`)}
 			class="text-xs font-extralight text-gray-50 underline transition-colors duration-300 select-none hover:text-gray-400"

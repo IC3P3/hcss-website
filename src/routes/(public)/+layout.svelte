@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import { env } from '$env/dynamic/public';
+	import { PUBLIC_UMAMI_SRC, PUBLIC_UMAMI_WEBSITE_ID } from '$app/env/public';
 	import Footer from '$lib/components/layout/Footer.svelte';
 	import Navbar from '$lib/components/layout/Navbar.svelte';
 	import Up from '$lib/components/layout/Up.svelte';
@@ -10,8 +10,8 @@
 	const { children, data } = $props();
 	const isLoggedIn = $derived(Boolean(data.user));
 
-	const umamiSrc = env.PUBLIC_UMAMI_SRC;
-	const umamiWebsiteId = env.PUBLIC_UMAMI_WEBSITE_ID;
+	const umamiSrc = PUBLIC_UMAMI_SRC;
+	const umamiWebsiteId = PUBLIC_UMAMI_WEBSITE_ID;
 
 	const mainItems: NavbarItem[] = [
 		{ id: 1, title: 'Über uns', href: '#ueberuns' },
