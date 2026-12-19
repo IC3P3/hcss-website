@@ -1,7 +1,7 @@
 import { env } from '$env/dynamic/private';
 import { NOT_FOUND } from '$lib/server/utils/constants';
 
-const HOST_URL = env.HOST_URL ?? '';
+const HOST_URL_ENV = env.HOST_URL ?? '';
 
 export function GET() {
 	const files = import.meta.glob('/src/routes/**/*');
@@ -9,7 +9,7 @@ export function GET() {
 	const disallowedPages = Object.keys(files).filter((path) => path.includes('/(forbidden)/'));
 	const forbiddenRoutes = extractTopLevelRoutes(disallowedPages);
 
-	const body = robots(forbiddenRoutes, HOST_URL);
+	const body = robots(forbiddenRoutes, HOST_URL_ENV);
 	const response = new Response(body);
 
 	response.headers.set('Cache-Control', 'max-age=0, s-maxage=3600');

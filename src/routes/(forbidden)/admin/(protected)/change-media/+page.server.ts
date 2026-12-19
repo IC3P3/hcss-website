@@ -11,7 +11,7 @@ import { unlink } from 'fs/promises';
 import { join } from 'path';
 import type { PageServerLoad } from './$types';
 
-const UPLOAD_PATH = env.UPLOAD_PATH ?? 'upload';
+const UPLOAD_PATH_ENV = env.UPLOAD_PATH ?? 'upload';
 
 export const load: PageServerLoad = async () => {
 	const mediaRows = await db
@@ -110,7 +110,7 @@ export const actions = {
 		await db.delete(Media).where(eq(Media.id, id));
 
 		// DB row is the source of truth; a leftover file is harmless, so best effort.
-		await unlink(join(process.cwd(), UPLOAD_PATH, media.path)).catch((err) =>
+		await unlink(join(process.cwd(), UPLOAD_PATH_ENV, media.path)).catch((err) =>
 			logger.warn('Orphaned upload: file removal after delete failed', {
 				id,
 				path: media.path,

@@ -7,7 +7,7 @@ import { basename, extname, join } from 'node:path';
 import { Readable } from 'node:stream';
 import type { RequestHandler } from './$types';
 
-const UPLOAD_PATH = env.UPLOAD_PATH ?? 'upload';
+const UPLOAD_PATH_ENV = env.UPLOAD_PATH ?? 'upload';
 
 const MIME_TYPES: Record<string, string> = {
 	'.webp': 'image/webp',
@@ -26,7 +26,7 @@ export const GET: RequestHandler = async ({ params }) => {
 		error(HTTP_STATUS_CODES.notFound, 'Not found');
 	}
 
-	const filepath = join(process.cwd(), UPLOAD_PATH, filename);
+	const filepath = join(process.cwd(), UPLOAD_PATH_ENV, filename);
 
 	let fileStat = null;
 	try {
