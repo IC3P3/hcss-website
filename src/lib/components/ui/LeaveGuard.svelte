@@ -18,6 +18,7 @@
 	// Tab close/reload (`leave`) can only show the browser's native prompt, so it
 	// is cancelled outright; in-app navigation gets the styled dialog instead.
 	beforeNavigate((nav) => {
+		if (nav.shallow && nav.type === 'goto') return;
 		if (!when) return;
 		nav.cancel();
 		if (nav.type === 'leave') return;
