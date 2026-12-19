@@ -108,7 +108,7 @@
 						stroke-linejoin="round"
 						stroke-width="2"
 						d="M1 1h15M1 7h15M1 13h15"
-					/>
+					></path>
 				</svg>
 			</button>
 
@@ -132,7 +132,7 @@
 					<!-- eslint-enable svelte/no-navigation-without-resolve -->
 
 					{#if isLoggedIn}
-						<form action={resolve('/admin/logout')} method="POST">
+						<form action={resolve('admin/logout')} method="POST">
 							<button type="submit" class={mobileLink}>Abmelden</button>
 						</form>
 					{/if}
@@ -153,7 +153,7 @@
 			<!-- eslint-enable svelte/no-navigation-without-resolve -->
 
 			{#if isLoggedIn}
-				<form class="h-full" action={resolve('/admin/logout')} method="POST">
+				<form class="h-full" action={resolve('admin/logout')} method="POST">
 					<button type="submit" class={desktopLink}>Abmelden</button>
 				</form>
 			{/if}

@@ -22,8 +22,8 @@
 
 	const legalItems: NavbarItem[] = [
 		{ id: 1, title: 'Startseite', href: resolve('/') },
-		{ id: 2, title: 'Impressum', href: resolve('/impressum') },
-		{ id: 3, title: 'Datenschutz', href: resolve('/datenschutz') }
+		{ id: 2, title: 'Impressum', href: resolve('impressum') },
+		{ id: 3, title: 'Datenschutz', href: resolve('datenschutz') }
 	];
 
 	const legalPaths = ['/impressum', '/datenschutz'];

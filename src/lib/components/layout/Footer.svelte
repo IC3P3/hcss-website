@@ -35,19 +35,15 @@
 					<h3
 						class="animated-underline text-md mb-5 font-semibold text-gray-900 uppercase"
 					>
-						<a href={resolve('/impressum')}>Impressum</a>
+						<a href={resolve('impressum')}>Impressum</a>
 					</h3>
+
 					<address class="not-italic">
 						<ul class="animated-underline font-medium text-gray-500">
-							<li class="mb-2">
-								<span>Helmstedter Chor- und Singschule e.V.</span>
-							</li>
-							<li class="mb-2">
-								<span>Klosterstraße 12</span>
-							</li>
-							<li class="mb-2">
-								<span>38350 Helmstedt</span>
-							</li>
+							<li class="mb-2"><span>Helmstedter Chor- und Singschule e.V.</span></li>
+							<li class="mb-2"><span>Klosterstraße 12</span></li>
+							<li class="mb-2"><span>38350 Helmstedt</span></li>
+
 							<li class="mb-2">
 								<a href="mailto:HCSS38350@gmx.de">HCSS38350@gmx.de</a>
 							</li>
@@ -57,16 +53,11 @@
 
 				<div>
 					<h3 class="text-md mb-5 font-semibold text-gray-900 uppercase">Navigation</h3>
+
 					<ul class="animated-underline font-medium text-gray-500">
-						<li class="mb-2">
-							<a href={resolve('/')}> Startseite </a>
-						</li>
-						<li class="mb-2">
-							<a href={resolve('/impressum')}> Impressum </a>
-						</li>
-						<li class="mb-2">
-							<a href={resolve('/datenschutz')}> Datenschutz </a>
-						</li>
+						<li class="mb-2"><a href={resolve('/')}>Startseite</a></li>
+						<li class="mb-2"><a href={resolve('impressum')}>Impressum</a></li>
+						<li class="mb-2"><a href={resolve('datenschutz')}>Datenschutz</a></li>
 					</ul>
 				</div>
 				<div>
@@ -97,7 +88,7 @@
 			Helmstedter Chor- und Singschule e.V.
 		</span>
 		<a
-			href={resolve(`/admin${isLoggedIn ? '' : '/login'}`)}
+			href={resolve(`admin${isLoggedIn ? '' : '/login'}`)}
 			class="text-xs font-extralight text-gray-50 underline transition-colors duration-300 select-none hover:text-gray-400"
 		>
 			{#if !isLoggedIn}

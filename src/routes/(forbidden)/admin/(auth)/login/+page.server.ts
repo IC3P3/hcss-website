@@ -20,7 +20,7 @@ import { resolve } from '$app/paths';
 
 export const load: PageServerLoad = ({ locals }) => {
 	if (locals.user) {
-		redirect(HTTP_STATUS_CODES.found, resolve('/admin'));
+		redirect(HTTP_STATUS_CODES.found, resolve('admin'));
 	}
 };
 
@@ -90,6 +90,6 @@ export const actions = {
 			maxAge: THREE_DAYS_IN_S
 		});
 
-		redirect(HTTP_STATUS_CODES.found, resolve('/admin'));
+		redirect(HTTP_STATUS_CODES.found, resolve('admin'));
 	}
 } satisfies Actions;

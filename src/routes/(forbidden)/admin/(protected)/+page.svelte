@@ -25,13 +25,14 @@
 			</p>
 			<a
 				class="rounded bg-hcss-primary-700 py-2 text-center text-sm text-white transition-colors duration-200 hover:bg-hcss-primary-800"
-				href={resolve('/admin/create-media')}
+				href={resolve('admin/create-media')}
 			>
 				Impression hinzufügen
 			</a>
+
 			<a
 				class="rounded border border-hcss-primary-700 px-4 py-2 text-center text-sm text-hcss-primary-700 transition-colors duration-200 hover:bg-hcss-primary-700 hover:text-white"
-				href={resolve('/admin/change-media')}
+				href={resolve('admin/change-media')}
 			>
 				Impression bearbeiten
 			</a>
@@ -48,13 +49,14 @@
 			</p>
 			<a
 				class="rounded bg-hcss-primary-700 py-2 text-center text-sm text-white transition-colors duration-200 hover:bg-hcss-primary-800"
-				href={resolve('/admin/create-event')}
+				href={resolve('admin/create-event')}
 			>
 				Veranstaltungen erstellen
 			</a>
+
 			<a
 				class="rounded border border-hcss-primary-700 px-4 py-2 text-center text-sm text-hcss-primary-700 transition-colors duration-200 hover:bg-hcss-primary-700 hover:text-white"
-				href={resolve('/admin/change-event')}
+				href={resolve('admin/change-event')}
 			>
 				Veranstaltungen bearbeiten
 			</a>
@@ -66,7 +68,7 @@
 			</p>
 			<a
 				class="rounded border border-hcss-primary-700 px-4 py-2 text-center text-sm text-hcss-primary-700 transition-colors duration-200 hover:bg-hcss-primary-700 hover:text-white"
-				href={resolve('/admin/change-design')}
+				href={resolve('admin/change-design')}
 			>
 				Design-Elemente bearbeiten
 			</a>
@@ -78,7 +80,7 @@
 			</p>
 			<a
 				class="rounded border border-hcss-primary-700 px-4 py-2 text-center text-sm text-hcss-primary-700 transition-colors duration-200 hover:bg-hcss-primary-700 hover:text-white"
-				href={resolve('/admin/manage-admins')}
+				href={resolve('admin/manage-admins')}
 			>
 				Administratoren verwalten
 			</a>
