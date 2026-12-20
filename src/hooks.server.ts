@@ -50,14 +50,13 @@ export const handleError: HandleServerError = ({ kind, error: caught, event }) =
 		message: kind === 'framework' ? caught.message : 'Internal Error',
 		path: event.url.pathname,
 		method: event.request.method,
-		error:
-			kind === 'unknown'
-				? caught instanceof Error
-					? (caught.stack ?? caught.message)
-					: String(caught)
-				: undefined
+		error: kind === 'unknown' ? stackOf(caught) : undefined
 	});
 };
+
+function stackOf(caught: unknown) {
+	return caught instanceof Error ? (caught.stack ?? caught.message) : String(caught);
+}
 
 async function authenticate(event: RequestEvent, session: string) {
 	const dateNow = Date.now();
