@@ -1,5 +1,18 @@
 import { vi } from 'vitest';
 
+type Result =
+	| { value: unknown; issues?: undefined }
+	| { issues: readonly { message: string }[] };
+
+type NormalizedConfig = {
+	public?: boolean;
+	schema?: {
+		'~standard': {
+			validate: (value: unknown) => Result | Promise<Result>;
+		};
+	};
+};
+
 // Kit's vite plugin inlines .env values into the generated $app/env modules,
 // bypassing vitest's `test.env`. Without these mocks, tests would hit the dev
 // database and dev environment. The mock reruns the env.ts schemas so defaults
@@ -8,7 +21,7 @@ vi.mock('$app/env/private', async () => {
 	const { variables } = await import('./src/env.ts');
 
 	return Object.fromEntries(
-		Object.entries(variables)
+		(Object.entries(variables) as [string, NormalizedConfig][])
 			.filter(([, config]) => !config.public)
 			.map(([name, config]) => {
 				const result = config.schema?.['~standard'].validate(process.env[name]);
