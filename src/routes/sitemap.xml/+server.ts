@@ -2,8 +2,6 @@ import { HOST_URL } from '$app/env/private';
 import { LAST_INDEX } from '#lib/server/utils/constants.ts';
 import { escapeXML } from '#lib/server/utils/xml_functions.ts';
 
-const HOST_URL_ENV = HOST_URL ?? '';
-
 export function GET() {
 	const routes = import.meta.glob('/src/routes/**/+page.svelte');
 
@@ -19,7 +17,7 @@ export function GET() {
 				.slice(0, LAST_INDEX);
 		});
 
-	const body = sitemap(pages, HOST_URL_ENV);
+	const body = sitemap(pages, HOST_URL);
 	const response = new Response(body);
 
 	response.headers.set('Cache-Control', 'max-age=0, s-maxage=3600');

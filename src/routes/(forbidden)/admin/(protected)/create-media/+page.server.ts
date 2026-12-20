@@ -10,8 +10,6 @@ import type { PageServerLoad } from './$types';
 import { Event } from '#lib/server/models/Event.ts';
 import sharp from 'sharp';
 
-const UPLOAD_PATH_ENV = UPLOAD_PATH ?? 'upload';
-
 export const load: PageServerLoad = async () => {
 	const events = await db
 		.select({
@@ -64,7 +62,7 @@ export const actions = {
 				.insert(Media)
 				.values({ title, description, slug, path: filepath, eventId: eventInt });
 		} catch (e) {
-			await unlink(join(process.cwd(), UPLOAD_PATH_ENV, filepath)).catch((err) =>
+			await unlink(join(process.cwd(), UPLOAD_PATH, filepath)).catch((err) =>
 				logger.error('Orphaned upload: cleanup after failed insert did not delete file', {
 					path: filepath,
 					error: String(err)
@@ -86,7 +84,7 @@ async function uploadFile(file: File): Promise<string | null> {
 
 	const filename = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9.-]/g, '_')}.webp`;
 
-	const uploadDir = join(process.cwd(), UPLOAD_PATH_ENV);
+	const uploadDir = join(process.cwd(), UPLOAD_PATH);
 	await mkdir(uploadDir, { recursive: true });
 
 	const filepath = join(uploadDir, filename);

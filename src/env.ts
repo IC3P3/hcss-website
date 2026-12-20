@@ -1,8 +1,8 @@
 import { defineEnvVars } from '@sveltejs/kit/env';
 
 export const variables = defineEnvVars({
-	UPLOAD_PATH: { schema: (input) => input },
-	HOST_URL: { schema: (input) => input },
+	UPLOAD_PATH: { schema: (input) => input ?? 'upload' },
+	HOST_URL: { schema: (input) => input ?? '' },
 	PUBLIC_UMAMI_SRC: { public: true, schema: (input) => input },
 	PUBLIC_UMAMI_WEBSITE_ID: { public: true, schema: (input) => input },
 	DATABASE_URL: {

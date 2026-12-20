@@ -5,9 +5,9 @@ import js from '@eslint/js';
 import prettier from 'eslint-config-prettier';
 import svelte from 'eslint-plugin-svelte';
 import { loadConfig } from '@sveltejs/load-config';
+import ts from 'typescript-eslint';
 
 const svelteConfig = (await loadConfig('./', { traverse: false }))?.config;
-import ts from 'typescript-eslint';
 
 const gitignorePath = fileURLToPath(new URL('./.gitignore', import.meta.url));
 

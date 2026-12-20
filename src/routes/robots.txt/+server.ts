@@ -1,15 +1,13 @@
 import { HOST_URL } from '$app/env/private';
 import { NOT_FOUND } from '#lib/server/utils/constants.ts';
 
-const HOST_URL_ENV = HOST_URL ?? '';
-
 export function GET() {
 	const files = import.meta.glob('/src/routes/**/*');
 
 	const disallowedPages = Object.keys(files).filter((path) => path.includes('/(forbidden)/'));
 	const forbiddenRoutes = extractTopLevelRoutes(disallowedPages);
 
-	const body = robots(forbiddenRoutes, HOST_URL_ENV);
+	const body = robots(forbiddenRoutes, HOST_URL);
 	const response = new Response(body);
 
 	response.headers.set('Cache-Control', 'max-age=0, s-maxage=3600');
