@@ -1,4 +1,4 @@
 [tools]
-"npm:pnpm" = "12.22.0"
-node = "26.13.1"
+"npm:pnpm" = "12.29.0"
+node = "26.15.0"
 sqlite = "latest"
