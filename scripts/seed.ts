@@ -47,7 +47,8 @@ async function main() {
 		})
 		.run();
 
-	db.insert(Event)
+	const events = db
+		.insert(Event)
 		.values([
 			{
 				title: 'Sommerkonzert',
@@ -80,9 +81,11 @@ async function main() {
 				participants: 'HCSS Kammerensemble'
 			}
 		])
-		.run();
+		.returning({ id: Event.id })
+		.all();
 
-	db.insert(Subpage)
+	const subpages = db
+		.insert(Subpage)
 		.values([
 			{
 				title: 'Startseite',
@@ -97,7 +100,8 @@ async function main() {
 				description: 'Eine Übersicht an allen hochgeladenen Medien.'
 			}
 		])
-		.run();
+		.returning({ id: Subpage.id })
+		.all();
 
 	db.insert(PageContent)
 		.values([
@@ -105,80 +109,80 @@ async function main() {
 				tag: 'hero',
 				title: 'Hero Image',
 				description: 'Das Bild, welches man als erstes auf der Startseite sieht.',
-				subpageId: 1
+				subpageId: subpages[0].id
 			},
 			{
 				tag: 'media',
 				title: 'Media Bild 1',
 				description: 'Bild 1 aus der Medien Übersicht.',
-				subpageId: 1
+				subpageId: subpages[0].id
 			},
 			{
 				tag: 'media',
 				title: 'Media Bild 2',
 				description: 'Bild 2 aus der Medien Übersicht.',
-				subpageId: 1
+				subpageId: subpages[0].id
 			},
 			{
 				tag: 'media',
 				title: 'Media Bild 3',
 				description: 'Bild 3 aus der Medien Übersicht.',
-				subpageId: 1
+				subpageId: subpages[0].id
 			},
 			{
 				tag: 'media',
 				title: 'Media Bild 4',
 				description: 'Bild 4 aus der Medien Übersicht.',
-				subpageId: 1
+				subpageId: subpages[0].id
 			},
 			{
 				tag: 'media',
 				title: 'Media Bild 5',
 				description: 'Bild 5 aus der Medien Übersicht.',
-				subpageId: 1
+				subpageId: subpages[0].id
 			},
 			{
 				tag: 'media',
 				title: 'Media Bild 6',
 				description: 'Bild 6 aus der Medien Übersicht.',
-				subpageId: 1
+				subpageId: subpages[0].id
 			},
 			{
 				tag: 'offer-1',
 				title: 'Bild: Vorgruppe 1',
 				description: 'Bild für die Vorgruppe 1 (Kinder ab etwa 5 Jahren) im Angebot.',
-				subpageId: 1
+				subpageId: subpages[0].id
 			},
 			{
 				tag: 'offer-2',
 				title: 'Bild: Vorgruppe 2',
 				description: 'Bild für die Vorgruppe 2 (Kinder ab etwa 8 Jahren) im Angebot.',
-				subpageId: 1
+				subpageId: subpages[0].id
 			},
 			{
 				tag: 'offer-3',
 				title: 'Bild: Konzertchor',
 				description: 'Bild für den Konzertchor im Angebot.',
-				subpageId: 1
+				subpageId: subpages[0].id
 			},
 			{
 				tag: 'offer-4',
 				title: 'Bild: Gesangs-, Klavierunterricht & Musiktheorie',
 				description:
 					'Bild für den Gesangs-, Klavier- und Musiktheorieunterricht im Angebot.',
-				subpageId: 1
+				subpageId: subpages[0].id
 			},
 			{
 				tag: 'offer-5',
 				title: 'Bild: Chorprojekte',
 				description: 'Bild für die Chorprojekte im Angebot.',
-				subpageId: 1
+				subpageId: subpages[0].id
 			},
 			{
 				tag: 'offer-6',
 				title: 'Bild: Vocalcoaching',
 				description: 'Bild für das Vocalcoaching im Angebot.',
-				subpageId: 1
+				subpageId: subpages[0].id
 			}
 		])
 		.run();
@@ -191,7 +195,7 @@ async function main() {
 				slug: 'sommerkonzert-2025-gruppenfoto',
 				path: 'sommerkonzert-2025.jpg',
 				role: 0,
-				eventId: 1
+				eventId: events[0].id
 			},
 			{
 				title: 'Probenwochenende',
@@ -207,7 +211,7 @@ async function main() {
 				slug: 'weihnachtskonzert-plakat-2026',
 				path: 'weihnachtskonzert-plakat.webp',
 				role: 0,
-				eventId: 2
+				eventId: events[1].id
 			}
 		])
 		.run();

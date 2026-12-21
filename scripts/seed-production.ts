@@ -73,7 +73,8 @@ async function main(adminPassword: string) {
 					description: 'Eine Übersicht an allen hochgeladenen Medien.'
 				}
 			])
-			.run();
+			.returning({ id: Subpage.id })
+			.all();
 
 		db.insert(PageContent)
 			.values([
