@@ -1,5 +1,5 @@
 # Builder Stage
-FROM node:24.18.1-slim@sha256:235600a8101ab264e117b1768e925532262668dc9b581ef1dd7d96ced463b8e7 AS builder
+FROM node:26.13.0-slim@sha256:5adad64f9a1fca2d51972caa65983634c8a774eb300d72b20f7f2a0f60368072 AS builder
 
 RUN npm install -g pnpm@11.6.0
 
@@ -23,7 +23,7 @@ RUN pnpm run build && \
     pnpm prune --production
 
 # Runner Stage
-FROM node:24.18.1-slim@sha256:235600a8101ab264e117b1768e925532262668dc9b581ef1dd7d96ced463b8e7
+FROM node:26.13.0-slim@sha256:5adad64f9a1fca2d51972caa65983634c8a774eb300d72b20f7f2a0f60368072
 WORKDIR /app
 
 # DB and uploads both live on the persistent volume mounted at /data; the
