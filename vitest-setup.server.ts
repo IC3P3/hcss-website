@@ -1,8 +1,6 @@
 import { vi } from 'vitest';
 
-type Result =
-	| { value: unknown; issues?: undefined }
-	| { issues: readonly { message: string }[] };
+type Result = { value: unknown; issues?: undefined } | { issues: readonly { message: string }[] };
 
 type NormalizedConfig = {
 	public?: boolean;
