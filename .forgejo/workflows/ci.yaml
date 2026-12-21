@@ -13,13 +13,11 @@ jobs:
             DATABASE_URL: e2e-test.db
         steps:
             - uses: actions/checkout@v7
+              with:
+                  persist-credentials: false
 
             - name: Fetch LFS objects
-              # checkout's auth header 401s against Forgejo's LFS endpoint, which
-              # serves objects anonymously — drop the header and pull unauthenticated.
               run: |
-                  git config --local --get-regexp 'http\..*\.extraheader' | cut -d' ' -f1 |
-                      xargs -r -n1 git config --local --unset-all
                   git lfs pull
 
             - uses: actions/setup-node@v6
@@ -65,13 +63,11 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v7
+              with:
+                  persist-credentials: false
 
             - name: Fetch LFS objects
-              # checkout's auth header 401s against Forgejo's LFS endpoint, which
-              # serves objects anonymously — drop the header and pull unauthenticated.
               run: |
-                  git config --local --get-regexp 'http\..*\.extraheader' | cut -d' ' -f1 |
-                      xargs -r -n1 git config --local --unset-all
                   git lfs pull
 
             - name: Resolve registry, image and tag
