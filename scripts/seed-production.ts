@@ -1,6 +1,6 @@
 import Database from 'better-sqlite3';
 import { drizzle } from 'drizzle-orm/better-sqlite3';
-import { eq, sql } from 'drizzle-orm';
+import { sql } from 'drizzle-orm';
 import { env } from 'process';
 import { PageContent, Subpage } from '../src/lib/server/models/PageContent';
 import { User } from '../src/lib/server/models/User';
@@ -36,14 +36,8 @@ function rowCount(table: typeof User | typeof Subpage) {
 async function main(adminPassword: string) {
 	console.log('Seeding database (production)...');
 
-	const existingAdmin = db
-		.select({ id: User.id })
-		.from(User)
-		.where(eq(User.username, ADMIN_USERNAME))
-		.get();
-
-	if (existingAdmin) {
-		console.log(`Admin user "${ADMIN_USERNAME}" already exists, skipping.`);
+	if (rowCount(User) > 0) {
+		console.log(`Admin user "${ADMIN_USERNAME}" not created. User table not empty, skipping.`);
 	} else {
 		db.insert(User)
 			.values({
