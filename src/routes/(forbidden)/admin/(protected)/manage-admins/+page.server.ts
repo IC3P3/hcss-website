@@ -1,9 +1,9 @@
 import { db } from '#lib/server/db.ts';
-import { User } from '#lib/server/models/User.ts';
+import { Session, User } from '#lib/server/models/User.ts';
 import { HTTP_STATUS_CODES } from '#lib/server/utils/constants.ts';
 import { logger } from '#lib/server/utils/logger.ts';
 import { fail, type Actions } from '@sveltejs/kit';
-import { asc, count, eq } from 'drizzle-orm';
+import { and, asc, count, eq, ne } from 'drizzle-orm';
 import { hash, verify } from 'argon2';
 import type { PageServerLoad } from './$types';
 
@@ -95,7 +95,7 @@ export const actions = {
 		return { success: 'Ihr Benutzername wurde geändert.' };
 	},
 
-	changePassword: async ({ request, locals }) => {
+	changePassword: async ({ request, locals, cookies }) => {
 		const data = await request.formData();
 		const currentPassword = data.get('currentPassword')?.toString();
 		const newPassword = data.get('newPassword')?.toString();
@@ -135,10 +135,20 @@ export const actions = {
 		}
 
 		try {
-			await db
-				.update(User)
-				.set({ passwordHash: await hash(newPassword) })
-				.where(eq(User.id, locals.user.id));
+			const passwordHash = await hash(newPassword);
+
+			db.transaction((tx) => {
+				tx.update(User).set({ passwordHash }).where(eq(User.id, locals.user.id)).run();
+
+				tx.delete(Session)
+					.where(
+						and(
+							eq(Session.userId, locals.user.id),
+							ne(Session.sessionKey, cookies.get('session') ?? '')
+						)
+					)
+					.run();
+			});
 		} catch (err) {
 			logger.error('Password change failed', { userId: locals.user.id, error: String(err) });
 			return fail(HTTP_STATUS_CODES.internalServerError, {
