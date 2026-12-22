@@ -1,12 +1,10 @@
 # Builder Stage
 FROM node:26.15.0-slim@sha256:d1bc497dd8ceb2b022365a924f667bca16d1cfe64079911ede70f426a8346818 AS builder
 
-RUN npm install -g pnpm@11.6.0
-
 WORKDIR /app
-COPY package.json ./
-COPY pnpm-lock.yaml ./
-COPY pnpm-workspace.yaml ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+
+RUN npm install -g pnpm@"$(node -p 'require("./package.json").packageManager.split("@")[1]')"
 
 RUN pnpm i
 
