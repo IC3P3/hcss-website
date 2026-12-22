@@ -15,6 +15,8 @@ if (!ADMIN_PASSWORD) {
 	throw new Error('ADMIN_PASSWORD is required for the production seed');
 }
 
+const MINIMUM_PASSWORD_LENGTH = 12;
+
 const client = new Database(env.DATABASE_URL);
 
 const db = drizzle(client, {
@@ -37,8 +39,8 @@ async function main(adminPassword: string) {
 	console.log('Seeding database (production)...');
 
 	if (rowCount(User) > 0) {
-		console.log(`Admin user "${ADMIN_USERNAME}" not created. User table not empty, skipping.`);
-	} else {
+		console.log('Users exist, skipping admin bootstrap.');
+	} else if (adminPassword !== 'change-me' && adminPassword.length >= MINIMUM_PASSWORD_LENGTH) {
 		db.insert(User)
 			.values({
 				username: ADMIN_USERNAME,
@@ -46,6 +48,8 @@ async function main(adminPassword: string) {
 			})
 			.run();
 		console.log(`Created admin user "${ADMIN_USERNAME}".`);
+	} else {
+		throw new Error("Password is too short or wasn't changed from default.");
 	}
 
 	if (rowCount(Subpage) > 0) {
