@@ -92,7 +92,7 @@ to `.env` for local development, or pass them at runtime in Docker.
 | `ADMIN_USERNAME`          | no       | `admin`                     | Admin username used by the seed.                                                                          |
 | `DATABASE_URL`            | no       | `/data/website-data.sqlite` | SQLite path. Keep it on the `/data` volume.                                                               |
 | `UPLOAD_PATH`             | no       | `/data/upload`              | Upload directory. Keep it on the `/data` volume.                                                          |
-| `BODY_SIZE_LIMIT`         | no       | `Infinity`                  | Node request body cap; left disabled so the reverse proxy is the limit.                                   |
+| `BODY_SIZE_LIMIT`         | no       | `512M`                      | Node request body cap; left high so the reverse proxy can set a lower limit.                              |
 | `LOG_LEVEL`               | no       | `info`                      | winston log level: `error`, `warn`, `info` or `debug`.                                                    |
 | `TZ`                      | no       | container default (UTC)     | Server timezone. Set `Europe/Berlin` so event datetimes entered in the admin panel are stored correctly.  |
 | `PUBLIC_UMAMI_SRC`        | no       | x                           | URL of the Umami tracking script. Both `PUBLIC_UMAMI_*` values must be set for the script to be embedded. |
@@ -133,7 +133,7 @@ See [Configuration](#configuration) for all available variables.
 
 ### Reverse proxy
 
-Since `BODY_SIZE_LIMIT` is disabled in the container, the upload size cap lives
+Since `BODY_SIZE_LIMIT` is set high in the container, the upload size cap lives
 at the reverse proxy. For nginx, set a limit that allows your media uploads, e.g.:
 
 ```nginx
