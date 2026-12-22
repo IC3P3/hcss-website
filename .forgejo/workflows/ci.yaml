@@ -40,12 +40,15 @@ jobs:
 
             - run: pnpm build
 
+            - id: pw
+              run: echo "version=$(jq -r '.devDependencies["@playwright/test"]' package.json)" >> "$GITHUB_OUTPUT"
+
             - name: Cache Playwright browsers
               id: pw-cache
               uses: actions/cache@v6
               with:
                   path: ~/.cache/ms-playwright
-                  key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+                  key: playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}
 
             - name: Install Playwright (browser + deps)
               if: steps.pw-cache.outputs.cache-hit != 'true'
