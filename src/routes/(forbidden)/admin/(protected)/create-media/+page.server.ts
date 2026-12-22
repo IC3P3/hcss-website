@@ -1,14 +1,18 @@
 import { UPLOAD_PATH } from '$app/env/private';
+import { ALLOWED_IMAGE_TYPES } from '#lib/utils/media.ts';
 import { db } from '#lib/server/db.ts';
 import { Media } from '#lib/server/models/Media.ts';
 import { HTTP_STATUS_CODES } from '#lib/server/utils/constants.ts';
 import { logger } from '#lib/server/utils/logger.ts';
 import { fail, type Actions } from '@sveltejs/kit';
 import { mkdir, unlink, writeFile } from 'fs/promises';
-import { join } from 'path';
+import { join, resolve } from 'path';
 import type { PageServerLoad } from './$types';
 import { Event } from '#lib/server/models/Event.ts';
 import sharp from 'sharp';
+
+const ALLOWED_TYPES = new Set<string>(ALLOWED_IMAGE_TYPES);
+const MAX_PIXELS = 100_000_000;
 
 export const load: PageServerLoad = async () => {
 	const events = await db
@@ -62,7 +66,7 @@ export const actions = {
 				.insert(Media)
 				.values({ title, description, slug, path: filepath, eventId: eventInt });
 		} catch (e) {
-			await unlink(join(process.cwd(), UPLOAD_PATH, filepath)).catch((err) =>
+			await unlink(resolve(UPLOAD_PATH, filepath)).catch((err) =>
 				logger.error('Orphaned upload: cleanup after failed insert did not delete file', {
 					path: filepath,
 					error: String(err)
@@ -78,13 +82,21 @@ export const actions = {
 } satisfies Actions;
 
 async function uploadFile(file: File): Promise<string | null> {
+	if (!ALLOWED_TYPES.has(file.type)) return null;
+
 	let buffer = Buffer.from(await file.arrayBuffer());
 
-	buffer = await sharp(buffer).webp({ nearLossless: true }).toBuffer();
+	try {
+		buffer = await sharp(buffer, { limitInputPixels: MAX_PIXELS })
+			.webp({ nearLossless: true })
+			.toBuffer();
+	} catch {
+		return null;
+	}
 
 	const filename = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9.-]/g, '_')}.webp`;
 
-	const uploadDir = join(process.cwd(), UPLOAD_PATH);
+	const uploadDir = resolve(UPLOAD_PATH);
 	await mkdir(uploadDir, { recursive: true });
 
 	const filepath = join(uploadDir, filename);

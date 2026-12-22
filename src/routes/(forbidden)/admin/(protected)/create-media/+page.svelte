@@ -3,6 +3,7 @@
 	import Dropdown, { type DropdownOption } from '#lib/components/ui/Dropdown.svelte';
 	import LeaveGuard from '#lib/components/ui/LeaveGuard.svelte';
 	import Toast from '#lib/components/ui/Toast.svelte';
+	import { ALLOWED_IMAGE_TYPES } from '#lib/utils/media.ts';
 
 	const { data, form } = $props();
 
@@ -90,7 +91,7 @@
 					onchange={onFileChange}
 					id="media"
 					name="media"
-					accept="image/*"
+					accept={ALLOWED_IMAGE_TYPES.join(',')}
 					required
 					class="rounded border px-3 py-2"
 				/>

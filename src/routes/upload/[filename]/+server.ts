@@ -3,7 +3,7 @@ import { HTTP_STATUS_CODES, ONE_YEAR_IN_S } from '#lib/server/utils/constants.ts
 import { error } from '@sveltejs/kit';
 import { createReadStream } from 'node:fs';
 import { stat } from 'node:fs/promises';
-import { basename, extname, join } from 'node:path';
+import { basename, extname, resolve } from 'node:path';
 import { Readable } from 'node:stream';
 import type { RequestHandler } from './$types';
 
@@ -24,7 +24,7 @@ export const GET: RequestHandler = async ({ params }) => {
 		error(HTTP_STATUS_CODES.notFound, 'Not found');
 	}
 
-	const filepath = join(process.cwd(), UPLOAD_PATH, filename);
+	const filepath = resolve(UPLOAD_PATH, filename);
 
 	let fileStat = null;
 	try {
