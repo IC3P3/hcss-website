@@ -41,7 +41,6 @@ RUN chmod +x entrypoint.sh
 
 EXPOSE 3000
 ENV NODE_ENV="production"
-
 ENV BODY_SIZE_LIMIT="512M"
 
 ENTRYPOINT [ "/app/entrypoint.sh" ]

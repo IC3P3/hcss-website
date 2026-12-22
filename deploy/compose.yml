@@ -3,6 +3,8 @@
 # only (gitignored). Compose reads that same .env for ${...} interpolation.
 services:
     app:
+        environment:
+            ORIGIN: ${HOST_URL}
         image: ${IMAGE_NAME}:${IMAGE_TAG}
         restart: unless-stopped
         env_file: .env
