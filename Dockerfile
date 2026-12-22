@@ -6,7 +6,7 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 
 RUN npm install -g pnpm@"$(node -p 'require("./package.json").packageManager.split("@")[1]')"
 
-RUN pnpm i
+RUN pnpm install --frozen-lockfile
 
 COPY . .
 
@@ -43,5 +43,6 @@ EXPOSE 3000
 ENV NODE_ENV="production"
 ENV BODY_SIZE_LIMIT="512M"
 
+USER node
 ENTRYPOINT [ "/app/entrypoint.sh" ]
 CMD [ "node", "." ]
