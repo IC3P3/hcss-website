@@ -8,7 +8,7 @@ import {
 	HERO_IMAGE,
 	OFFERINGS
 } from '#lib/server/utils/pagecontent_constants.ts';
-import { mediaUrl } from '#lib/server/utils/media.ts';
+import { mediaUrl } from '#lib/utils/media.ts';
 import { Event } from '#lib/server/models/Event.ts';
 
 export const load: PageServerLoad = async () => {

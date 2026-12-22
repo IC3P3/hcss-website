@@ -5,6 +5,11 @@
 export const MEDIA_URL_BASE = '/upload';
 
 /**
+ * Allowed image types for client and server side.
+ */
+export const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/tiff'] as const;
+
+/**
  * Builds the public URL for an uploaded file from its stored filename.
  * Returns `null` for missing filenames so callers can fall back to a placeholder.
  */

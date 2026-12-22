@@ -4,7 +4,7 @@ import { Media } from '#lib/server/models/Media.ts';
 import { PageContent } from '#lib/server/models/PageContent.ts';
 import { HTTP_STATUS_CODES } from '#lib/server/utils/constants.ts';
 import { logger } from '#lib/server/utils/logger.ts';
-import { mediaUrl } from '#lib/server/utils/media.ts';
+import { mediaUrl } from '#lib/utils/media.ts';
 import { fail, type Actions } from '@sveltejs/kit';
 import { asc, eq } from 'drizzle-orm';
 import type { PageServerLoad } from './$types';
