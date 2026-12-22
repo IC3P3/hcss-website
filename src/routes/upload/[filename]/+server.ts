@@ -13,8 +13,7 @@ const MIME_TYPES: Record<string, string> = {
 	'.jpeg': 'image/jpeg',
 	'.png': 'image/png',
 	'.gif': 'image/gif',
-	'.avif': 'image/avif',
-	'.svg': 'image/svg+xml'
+	'.avif': 'image/avif'
 };
 
 export const GET: RequestHandler = async ({ params }) => {
@@ -43,7 +42,8 @@ export const GET: RequestHandler = async ({ params }) => {
 		headers: {
 			'Content-Type': contentType,
 			'Content-Length': String(fileStat.size),
-			'Cache-Control': `public, max-age=${ONE_YEAR_IN_S}, immutable`
+			'Cache-Control': `public, max-age=${ONE_YEAR_IN_S}, immutable`,
+			'X-Content-Type-Options': 'nosniff'
 		}
 	});
 };

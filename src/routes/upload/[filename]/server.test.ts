@@ -47,6 +47,7 @@ describe('serve upload', () => {
 
 		expect(response.status).toBe(HTTP_STATUS_CODES.ok);
 		expect(response.headers.get('Content-Type')).toBe('image/webp');
+		expect(response.headers.get('X-Content-Type-Options')).toBe('nosniff');
 		expect(await response.text()).toBe('webp-bytes');
 	});
 
