@@ -41,8 +41,8 @@ RUN chmod +x entrypoint.sh
 
 EXPOSE 3000
 ENV NODE_ENV="production"
-# Body size is capped at the reverse proxy (nginx client_max_body_size), not here.
-ENV BODY_SIZE_LIMIT="Infinity"
+
+ENV BODY_SIZE_LIMIT="512M"
 
 ENTRYPOINT [ "/app/entrypoint.sh" ]
 CMD [ "node", "." ]
