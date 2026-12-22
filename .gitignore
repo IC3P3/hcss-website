@@ -29,3 +29,7 @@ vite.config.ts.timestamp-*
 
 # Sveltekit v3 migration guide
 MIGRATION_TASKS.md
+
+CLAUDE.md
+/.claude
+.mcp.json
