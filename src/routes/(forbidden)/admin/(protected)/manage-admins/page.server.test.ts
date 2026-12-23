@@ -9,6 +9,7 @@ import { hashSessionToken } from '#lib/server/utils/session.ts';
 import { actions } from './+page.server';
 
 type ChangePasswordEvent = Parameters<typeof actions.changePassword>[0];
+type DeleteAdminEvent = Parameters<typeof actions.deleteAdmin>[0];
 
 const PASSWORD = 'altes-passwort-123';
 const NEW_PASSWORD = 'neues-passwort-456';
@@ -86,5 +87,28 @@ describe('changePassword', () => {
 			hashSessionToken(CURRENT_SESSION),
 			hashSessionToken(OTHER_SESSION)
 		]);
+	});
+});
+
+describe('deleteAdmin', () => {
+	it('removes the admin together with all their sessions', async () => {
+		const [other] = await db
+			.insert(User)
+			.values({ username: 'delete-test-admin', passwordHash: await hash(PASSWORD) })
+			.returning({ id: User.id });
+		await db.insert(Session).values({
+			sessionKey: hashSessionToken('to-be-deleted'),
+			lastSeen: Date.now(),
+			createdAt: Date.now(),
+			userId: other.id
+		});
+		const event = {
+			request: formRequest({ id: String(other.id) }),
+			locals: { user: { id: userId } }
+		} as unknown as DeleteAdminEvent;
+
+		await expect(actions.deleteAdmin(event)).resolves.toHaveProperty('success');
+		expect(await db.select().from(User).where(eq(User.id, other.id))).toEqual([]);
+		expect(await db.select().from(Session).where(eq(Session.userId, other.id))).toEqual([]);
 	});
 });
