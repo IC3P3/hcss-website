@@ -110,14 +110,12 @@ describe('protected route guard', () => {
 	});
 
 	it('rejects a session stored as plaintext token', async () => {
-		await db
-			.insert(Session)
-			.values({
-				userId,
-				sessionKey: 'plain-token',
-				lastSeen: Date.now(),
-				createdAt: Date.now()
-			});
+		await db.insert(Session).values({
+			userId,
+			sessionKey: 'plain-token',
+			lastSeen: Date.now(),
+			createdAt: Date.now()
+		});
 		const event = makeEvent({ routeId: PROTECTED_ROUTE, session: 'plain-token' });
 		await expect(handle({ event, resolve: resolveOk })).rejects.toMatchObject({
 			status: HTTP_STATUS_CODES.found
