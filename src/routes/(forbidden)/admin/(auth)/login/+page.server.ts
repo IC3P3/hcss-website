@@ -51,7 +51,7 @@ export const actions = {
 			// Verify against a dummy hash so response time doesn't reveal whether a
 			// username exists (defends against timing-based user enumeration).
 			await verify(await getDummyHash(), password);
-			logger.warn('Login failed: unknown username', { username, ip });
+			logger.warn('Login failed: unknown username', { ip });
 			loginLimiter.registerFailure(ip);
 			return { success: false };
 		}
