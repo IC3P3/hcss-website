@@ -1,9 +1,11 @@
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { hash } from 'argon2';
 import { db } from '#lib/server/db.ts';
-import { User } from '#lib/server/models/User.ts';
+import { Session, User } from '#lib/server/models/User.ts';
 import { formRequest, migrateTestDb } from '#lib/server/test-helpers.ts';
 import { HTTP_STATUS_CODES } from '#lib/server/utils/constants.ts';
+import { hashSessionToken } from '#lib/server/utils/session.ts';
+import { eq } from 'drizzle-orm';
 import { actions } from './+page.server';
 
 type LoginEvent = Parameters<typeof actions.login>[0];
@@ -58,6 +60,14 @@ describe('login', () => {
 			expect.any(String),
 			expect.objectContaining({ httpOnly: true, sameSite: 'strict' })
 		);
+
+		const token = cookies.set.mock.calls[0][1] as string;
+		const stored = await db
+			.select({ sessionKey: Session.sessionKey })
+			.from(Session)
+			.where(eq(Session.sessionKey, hashSessionToken(token)));
+		expect(stored).toHaveLength(1);
+		expect(stored[0].sessionKey).not.toBe(token);
 	});
 
 	it('rate limits after repeated failures from one address', async () => {

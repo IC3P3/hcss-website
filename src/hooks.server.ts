@@ -5,11 +5,12 @@ import { db } from '#lib/server/db.ts';
 import { dev } from '$app/env';
 import { resolve as resolvePath } from '$app/paths';
 import { Session } from '#lib/server/models/User.ts';
-import { generateSessionToken } from '#lib/server/utils/session.ts';
+import { generateSessionToken, hashSessionToken } from '#lib/server/utils/session.ts';
 import { logger } from '#lib/server/utils/logger.ts';
 import {
 	HTTP_STATUS_CODES,
 	ONE_DAY_IN_MS,
+	THIRTY_DAYS_IN_MS,
 	THIRTY_MINUTES_IN_MS,
 	THREE_DAYS_IN_MS,
 	THREE_DAYS_IN_S
@@ -79,7 +80,11 @@ async function authenticate(event: RequestEvent, session: string) {
 		})
 		.from(Session)
 		.where(
-			and(eq(Session.sessionKey, session), gt(Session.lastSeen, dateNow - THREE_DAYS_IN_MS))
+			and(
+				eq(Session.sessionKey, hashSessionToken(session)),
+				gt(Session.lastSeen, dateNow - THREE_DAYS_IN_MS),
+				gt(Session.createdAt, dateNow - THIRTY_DAYS_IN_MS)
+			)
 		)
 		.limit(1);
 
@@ -99,10 +104,10 @@ async function authenticate(event: RequestEvent, session: string) {
 		const result = await db
 			.update(Session)
 			.set({
-				sessionKey: newSessionToken,
+				sessionKey: hashSessionToken(newSessionToken),
 				lastSeen: dateNow
 			})
-			.where(eq(Session.sessionKey, session));
+			.where(eq(Session.sessionKey, hashSessionToken(session)));
 
 		if (result.changes > 0) {
 			event.cookies.set('session', newSessionToken, {

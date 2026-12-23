@@ -6,7 +6,11 @@ export const Session = sqliteTable('Session', {
 	lastSeen: int().notNull(),
 	userId: int()
 		.references(() => User.id, { onDelete: 'cascade' })
+		.notNull(),
+	createdAt: int()
 		.notNull()
+		.default(0)
+		.$defaultFn(() => Date.now())
 });
 
 export const User = sqliteTable('User', {

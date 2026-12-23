@@ -6,6 +6,7 @@ import { fail, type Actions } from '@sveltejs/kit';
 import { and, asc, count, eq, ne } from 'drizzle-orm';
 import { hash, verify } from 'argon2';
 import type { PageServerLoad } from './$types';
+import { hashSessionToken } from '#lib/server/utils/session.ts';
 
 const MIN_PASSWORD_LENGTH = 8;
 
@@ -144,7 +145,7 @@ export const actions = {
 					.where(
 						and(
 							eq(Session.userId, locals.user.id),
-							ne(Session.sessionKey, cookies.get('session') ?? '')
+							ne(Session.sessionKey, hashSessionToken(cookies.get('session') ?? ''))
 						)
 					)
 					.run();

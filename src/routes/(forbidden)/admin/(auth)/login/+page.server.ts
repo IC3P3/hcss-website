@@ -9,7 +9,7 @@ import {
 	HTTP_STATUS_CODES,
 	THREE_DAYS_IN_S
 } from '#lib/server/utils/constants.ts';
-import { generateSessionToken } from '#lib/server/utils/session.ts';
+import { generateSessionToken, hashSessionToken } from '#lib/server/utils/session.ts';
 import { logger } from '#lib/server/utils/logger.ts';
 import { createRateLimiter } from '#lib/server/utils/rate-limit.ts';
 import { hash, verify } from 'argon2';
@@ -74,7 +74,8 @@ export const actions = {
 			await db.insert(Session).values({
 				userId: user[0].id,
 				lastSeen: Date.now(),
-				sessionKey: sessionToken
+				sessionKey: hashSessionToken(sessionToken),
+				createdAt: Date.now()
 			});
 		} catch (err) {
 			logger.error('Session insert failed', { username, error: String(err) });

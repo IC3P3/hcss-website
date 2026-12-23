@@ -1,0 +1,1 @@
+ALTER TABLE `Session` ADD `createdAt` integer DEFAULT 0 NOT NULL;

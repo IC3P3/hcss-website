@@ -5,6 +5,7 @@ import { db } from '#lib/server/db.ts';
 import { Session, User } from '#lib/server/models/User.ts';
 import { formRequest, migrateTestDb } from '#lib/server/test-helpers.ts';
 import { HTTP_STATUS_CODES } from '#lib/server/utils/constants.ts';
+import { hashSessionToken } from '#lib/server/utils/session.ts';
 import { actions } from './+page.server';
 
 type ChangePasswordEvent = Parameters<typeof actions.changePassword>[0];
@@ -26,8 +27,18 @@ beforeEach(async () => {
 		.returning({ id: User.id });
 	userId = user.id;
 	await db.insert(Session).values([
-		{ sessionKey: CURRENT_SESSION, lastSeen: Date.now(), userId },
-		{ sessionKey: OTHER_SESSION, lastSeen: Date.now(), userId }
+		{
+			sessionKey: hashSessionToken(CURRENT_SESSION),
+			lastSeen: Date.now(),
+			createdAt: Date.now(),
+			userId
+		},
+		{
+			sessionKey: hashSessionToken(OTHER_SESSION),
+			lastSeen: Date.now(),
+			createdAt: Date.now(),
+			userId
+		}
 	]);
 });
 
@@ -61,7 +72,7 @@ describe('changePassword', () => {
 
 		await expect(actions.changePassword(event)).resolves.toHaveProperty('success');
 		expect(await verify(await storedHash(), NEW_PASSWORD)).toBe(true);
-		expect(await sessionKeys()).toEqual([CURRENT_SESSION]);
+		expect(await sessionKeys()).toEqual([hashSessionToken(CURRENT_SESSION)]);
 	});
 
 	it('keeps password and sessions on a wrong current password', async () => {
@@ -71,6 +82,9 @@ describe('changePassword', () => {
 			status: HTTP_STATUS_CODES.badRequest
 		});
 		expect(await verify(await storedHash(), PASSWORD)).toBe(true);
-		expect(await sessionKeys()).toEqual([CURRENT_SESSION, OTHER_SESSION]);
+		expect(await sessionKeys()).toEqual([
+			hashSessionToken(CURRENT_SESSION),
+			hashSessionToken(OTHER_SESSION)
+		]);
 	});
 });

@@ -5,6 +5,7 @@ import { Session } from '#lib/server/models/User.ts';
 import { HTTP_STATUS_CODES } from '#lib/server/utils/constants.ts';
 import { resolve } from '$app/paths';
 import { logger } from '#lib/server/utils/logger.ts';
+import { hashSessionToken } from '#lib/server/utils/session.ts';
 
 export const load = () => {
 	redirect(HTTP_STATUS_CODES.found, resolve('/(public)'));
@@ -16,7 +17,7 @@ export const actions = {
 		if (sessionCookie) {
 			await db
 				.delete(Session)
-				.where(eq(Session.sessionKey, sessionCookie))
+				.where(eq(Session.sessionKey, hashSessionToken(sessionCookie)))
 				.catch((err) =>
 					logger.error('Session delete on logout failed', { error: String(err) })
 				);
