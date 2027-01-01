@@ -65,7 +65,7 @@ jobs:
         if: github.event_name == 'push'
         runs-on: ubuntu-latest
         container:
-            image: catthehacker/ubuntu:act-latest
+            image: catthehacker/ubuntu:act-latest@sha256:22088a7163e1140eb9a372e3cac75685ba8297703d6f5805372b7b81f24ff5e2
             volumes:
                 - /var/run/docker.sock:/var/run/docker.sock
         defaults:
